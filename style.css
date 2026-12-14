@@ -1,0 +1,175 @@
+/* =====================================================
+   VARIÁVEIS: cores e fontes num lugar só.
+   Pra mudar a cor do site inteiro, mude aqui.
+   ===================================================== */
+:root {
+  --bordo: #5a1720;      /* cor principal */
+  --bordo-escuro: #3d0f16;
+  --azul: #1f4fa3;       /* cor de apoio */
+  --vermelho: #c62f3b;   /* destaque */
+  --branco: #ffffff;
+  --fundo-claro: #f4f1ec;
+  --texto: #1d1a1a;
+  --cinza: #5f5a57;
+  --whats: #25d366;
+  --titulo: "Oswald", Arial, sans-serif;
+  --corpo: "Inter", Arial, sans-serif;
+}
+
+/* ===== Regras gerais ===== */
+* { box-sizing: border-box; }   /* largura inclui borda e padding */
+
+body {
+  margin: 0;
+  font-family: var(--corpo);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--branco);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+h1, h2, h3 { font-family: var(--titulo); line-height: 1.1; margin: 0 0 12px; }
+h2 { font-size: 40px; }
+
+/* Container: limita a largura e centraliza o conteúdo */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== Aviso de demonstração ===== */
+.aviso {
+  background: var(--azul);
+  color: var(--branco);
+  text-align: center;
+  font-size: 13px;
+  padding: 6px;
+}
+
+/* ===== Cabeçalho ===== */
+.topo {
+  position: sticky;      /* gruda no topo ao rolar */
+  top: 0;
+  z-index: 10;
+  background: var(--bordo-escuro);
+}
+.topo-conteudo {
+  display: flex;                    /* coloca lado a lado */
+  justify-content: space-between;   /* logo na esquerda, menu na direita */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.logo {
+  font-family: var(--titulo);
+  font-size: 24px;
+  color: var(--branco);
+  text-decoration: none;
+}
+.menu { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.menu a { color: #f1d9dc; text-decoration: none; font-size: 15px; }
+.menu a:hover { color: var(--branco); text-decoration: underline; }
+
+/* ===== Hero ===== */
+.hero { background: var(--bordo); color: var(--branco); }
+.hero-conteudo {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;   /* duas colunas: texto e desenho */
+  align-items: center;
+  gap: 32px;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.hero h1 { font-size: 52px; }
+.hero p { font-size: 19px; max-width: 34em; color: #f6e6e8; }
+.hero-local { font-size: 15px !important; color: #f1b9bf !important; margin: 0 0 8px; }
+.hero-desenho { width: 100%; max-height: 380px; }
+
+/* ===== Botões ===== */
+.botao {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 26px;
+  background: var(--whats);
+  color: #0b2e17;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.botao:hover { filter: brightness(1.08); }
+.botao-contorno {
+  background: transparent;
+  color: var(--bordo);
+  border: 2px solid var(--bordo);
+}
+
+/* ===== Seções ===== */
+.secao { padding: 64px 0; }
+.secao-escura { background: var(--bordo-escuro); color: var(--branco); }
+.secao-clara { background: var(--fundo-claro); }
+.nota { color: var(--cinza); font-size: 14px; margin-top: -4px; }
+
+/* ===== Cards de serviço ===== */
+.servicos {
+  display: grid;
+  /* cria quantas colunas couberem, cada uma com no mínimo 220px */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.servico {
+  border: 1px solid #e3dcd5;
+  border-radius: 12px;
+  padding: 22px;
+  background: var(--branco);
+}
+.servico h3 { font-size: 24px; color: var(--bordo); }
+.servico p { color: var(--cinza); margin: 0 0 14px; }
+.preco { font-family: var(--titulo); font-size: 30px; }
+.destaque { background: var(--bordo); border-color: var(--bordo); color: var(--branco); }
+.destaque h3, .destaque p { color: var(--branco); }
+
+/* ===== Sobre ===== */
+.sobre p { font-size: 20px; max-width: 40em; color: #f1d9dc; }
+
+/* ===== Horários ===== */
+.horarios { list-style: none; padding: 0; margin: 24px 0 0; max-width: 480px; }
+.horarios li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e3dcd5;
+}
+
+/* ===== Localização ===== */
+.endereco { font-size: 20px; }
+
+/* ===== Rodapé ===== */
+.rodape { background: var(--texto); color: #d8d2cd; padding: 28px 0; font-size: 15px; }
+.rodape p { margin: 4px 0; }
+.credito { font-size: 13px; color: #9b948f; }
+
+/* ===== Botão flutuante do WhatsApp ===== */
+.whats-flutuante {
+  position: fixed;       /* fica parado no canto da tela */
+  right: 18px;
+  bottom: 18px;
+  background: var(--whats);
+  color: #0b2e17;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+/* =====================================================
+   CELULAR: regras que só valem em telas até 700px
+   ===================================================== */
+@media (max-width: 700px) {
+  .hero-conteudo { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; }
+  .hero h1 { font-size: 38px; }
+  .hero-desenho { max-height: 200px; }
+  h2 { font-size: 32px; }
+  .secao { padding: 44px 0; }
+}
