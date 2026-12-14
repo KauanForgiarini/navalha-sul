@@ -1,0 +1,10 @@
+{
+  "name": "navalha-sul",
+  "compatibility_date": "2026-12-08",
+  // endereço gratuito navalha-sul.kauanforgiarini.workers.dev
+  "workers_dev": true,
+  // links de prévia pra cada branch
+  "preview_urls": true,
+  // só a pasta public vai pra internet
+  "assets": { "directory": "./public" }
+}
